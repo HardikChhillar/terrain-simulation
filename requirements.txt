@@ -1,0 +1,6 @@
+numpy
+matplotlib
+scipy
+taichi
+imageio
+imageio-ffmpeg
