@@ -213,13 +213,13 @@ class WaterFlowSimulator:
         
         for i in range(1, rows-1):
             for j in range(1, cols-1):
-                max_slope = -np.inf
+                max_slope = 0.0  # only a lower neighbour receives water; a pit has no outflow
                 steepest_dir = 0
                 
                 for di, dj, code in directions:
                     ni, nj = i + di, j + dj
                     if 0 <= ni < rows and 0 <= nj < cols:
-                        slope = (self.dem[i, j] - self.dem[ni, nj])
+                        slope = (self.dem[i, j] - self.dem[ni, nj]) / np.hypot(di, dj)
                         if slope > max_slope:
                             max_slope = slope
                             steepest_dir = code

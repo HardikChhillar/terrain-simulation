@@ -12,6 +12,13 @@ Builds a 3D terrain from contour maps and simulates water flow, ice and snow on 
     python run_simulation.py               # terrain and water flow
     python advanced_snow_simulation.py     # MPM snow
 
+Plots are saved as PNG files in the current folder.
+
+![Water flow](docs/screenshot.png)
+
+## Tests
+    pip install pytest && pytest tests
+
 ## Why this stack
 | Choice | Reason |
 |---|---|
@@ -20,6 +27,11 @@ Builds a 3D terrain from contour maps and simulates water flow, ice and snow on 
 | Matplotlib + imageio | Plots and video export |
 
 ## Status
-A learning and research simulation. It has not been validated against field measurements.
+A learning and research simulation.
+
+## Limitations
+- Not validated against field measurements.
+- The sample terrains are made up in code; there is no import for real map files.
+- The snow simulation runs 500 frames and takes a long time on a CPU.
 
 Details: [docs/DETAILS.md](docs/DETAILS.md) and [MPM_GUIDE.md](MPM_GUIDE.md)
